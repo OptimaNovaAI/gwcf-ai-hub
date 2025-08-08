@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greater Washington Community Foundation - AI Excellence Hub</title>
+    <style>
+        :root {
+            --primary-color: #2d7d7d;
+            --secondary-color: #3a9999;
+            --accent-color: #8bc34a;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --text-color: #1f2937;
+            --light-bg: #f8fafc;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            opacity: 0.1;
+            transform: translate(50px, -50px);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-container {
+            background: white;
+            padding: 1rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-container img {
+            max-height: 80px;
+            width: auto;
+        }
+
+        .header-text {
+            text-align: center;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .progress-bar {
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress-bar h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .progress-container {
+            background-color: #e5e7eb;
+            border-radius: 20px;
+            height: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--accent-color), var(--secondary-color));
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .nav-tab {
+            background: none;
+            border: none;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border-radius: 10px 10px 0 0;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .nav-tab:hover {
+            background-color: var(--light-bg);
+            color: var(--primary-color);
+        }
+
+        .nav-tab.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        .search-container {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .collapsible {
+            cursor: pointer;
+            padding: 1rem;
+            background-color: var(--light-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .collapsible:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .collapsible.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .collapsible::after {
+            content: '+';
+            float: right;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .collapsible.active::after {
+            content: '−';
+        }
+
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background-color: white;
+            border-left: 3px solid var(--secondary-color);
+            padding: 0 1rem;
+        }
+
+        .collapsible-content.active {
+            max-height: 1000px;
+            padding: 1rem;
+        }
+
+        .interactive-tool {
+            background: linear-gradient(135deg, var(--light-bg), white);
+            border: 2px solid var(--secondary-color);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tool-header h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0.25rem;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-success {
+            background-color: var(--accent-color);
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checklist input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checklist label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .prompt-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--secondary-color);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .copy-btn:hover {
+            background-color: var(--primary-color);
+        }
+
+        .result-box {
+            background-color: var(--light-bg);
+            border: 2px solid var(--accent-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .metric-card {
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            border-color: var(--secondary-color);
+            transform: scale(1.02);
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background-color: #dbeafe;
+            border-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        .alert-success {
+            background-color: #d1fae5;
+            border-color: var(--accent-color);
+            color: #065f46;
+        }
+
+        .alert-warning {
+            background-color: #fef3c7;
+            border-color: var(--warning-color);
+            color: #92400e;
+        }
+
+        .alert-danger {
+            background-color: #fee2e2;
+            border-color: var(--danger-color);
+            color: #991b1b;
+        }
+
+        .tabs-container {
+            margin: 2rem 0;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+                line-height: 1.2;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .logo-container img,
+            .logo-container svg {
+                max-height: 60px;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .metric-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .floating-toc {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1rem;
+            max-width: 200px;
+            max-height: 400px;
+            overflow-y: auto;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .floating-toc h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .floating-toc ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .floating-toc li {
+            margin-bottom: 0.25rem;
+        }
+
+        .floating-toc a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.8rem;
+            display: block;
+            padding: 0.25rem;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .floating-toc a:hover {
+            background-color: var(--light-bg);
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <div class="logo-container">
+                    <svg width="80" height="80" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- GWCF Logo Recreation -->
+                        <!-- Top circles -->
+                        <circle cx="120" cy="120" r="60" fill="#2d7d7d"/>
+                        <circle cx="120" cy="120" r="35" fill="#8bc34a"/>
+                        <circle cx="120" cy="120" r="15" fill="white"/>
+                        
+                        <circle cx="280" cy="120" r="60" fill="#2d7d7d"/>
+                        <circle cx="280" cy="120" r="35" fill="#8bc34a"/>
+                        <circle cx="280" cy="120" r="15" fill="white"/>
+                        
+                        <!-- Bottom circles -->
+                        <circle cx="120" cy="280" r="60" fill="#2d7d7d"/>
+                        <circle cx="120" cy="280" r="35" fill="#8bc34a"/>
+                        <circle cx="120" cy="280" r="15" fill="white"/>
+                        
+                        <circle cx="280" cy="280" r="60" fill="#2d7d7d"/>
+                        <circle cx="280" cy="280" r="35" fill="#8bc34a"/>
+                        <circle cx="280" cy="280" r="15" fill="white"/>
+                        
+                        <!-- Connecting lines -->
+                        <rect x="190" y="195" width="20" height="10" fill="#2d7d7d"/>
+                        <rect x="195" y="60" width="10" height="80" fill="#2d7d7d"/>
+                        <rect x="195" y="260" width="10" height="80" fill="#2d7d7d"/>
+                        <rect x="60" y="195" width="80" height="10" fill="#2d7d7d"/>
+                        <rect x="260" y="195" width="80" height="10" fill="#2d7d7d"/>
+                        
+                        <!-- Center connecting dots -->
+                        <circle cx="200" cy="60" r="8" fill="#2d7d7d"/>
+                        <circle cx="200" cy="340" r="8" fill="#2d7d7d"/>
+                        <circle cx="60" cy="200" r="8" fill="#2d7d7d"/>
+                        <circle cx="340" cy="200" r="8" fill="#2d7d7d"/>
+                    </svg>
+                </div>
+                <div class="header-text">
+                    <h1>Greater Washington Community Foundation<br>AI Excellence Hub</h1>
+                    <p>Advancing economic justice and closing the racial wealth gap through intelligent technology and community-centered innovation</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <h3>Your AI Implementation Progress</h3>
+            <div class="progress-container">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0% Complete - Let's get started!</div>
+        </div>
+
+        <div class="search-container">
+            <input type="text" class="search-input" id="searchInput" placeholder="🔍 Search the knowledge hub... (e.g., 'grant writing', 'donor communications', 'ROI calculator')">
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('overview')">📋 Overview</button>
+            <button class="nav-tab" onclick="showSection('quickstart')">🚀 Quick Start</button>
+            <button class="nav-tab" onclick="showSection('prompts')">📝 Prompt Library</button>
+            <button class="nav-tab" onclick="showSection('tools')">🔧 Interactive Tools</button>
+            <button class="nav-tab" onclick="showSection('implementation')">📅 Implementation</button>
+            <button class="nav-tab" onclick="showSection('success')">🌟 Success Stories</button>
+            <button class="nav-tab" onclick="showSection('support')">💡 Support</button>
+        </div>
+
+        <!-- Overview Section -->
+        <div id="overview" class="content-section active">
+            <div class="card">
+                <h3>🎯 Mission-Driven AI Excellence</h3>
+                <p>Welcome to GWCF's comprehensive AI Knowledge Hub designed specifically for advancing economic justice and closing the racial wealth gap in Greater Washington.</p>
+                
+                <div class="alert alert-info">
+                    <strong>Expected Outcomes:</strong> 40-60% time savings on research and writing tasks, 25% increase in grant success rates, enhanced donor engagement metrics, and accelerated progress toward economic justice goals.
+                </div>
+
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">$5.8M</div>
+                        <div class="metric-label">3-Year ROI Projection</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">65%</div>
+                        <div class="metric-label">Time Savings Target</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">1,625</div>
+                        <div class="metric-label">Annual Hours Saved</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">200+</div>
+                        <div class="metric-label">Ready-to-Use Prompts</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🏢 Department Applications Overview</h3>
+                
+                <div class="collapsible" onclick="toggleCollapsible(this)">
+                    Grantmaking & Program Staff
+                </div>
+                <div class="collapsible-content">
+                    <ul>
+                        <li><strong>Grant Research:</strong> 60-70% time reduction per foundation analysis</li>
+                        <li><strong>Proposal Writing:</strong> 40% faster with higher quality outcomes</li>
+                        <li><strong>Community Analysis:</strong> Comprehensive assessments in 3 months vs 12-18 months</li>
+                        <li><strong>Impact Reporting:</strong> Automated quarterly progress summaries</li>
+                    </ul>
+                </div>
+
+                <div class="collapsible" onclick="toggleCollapsible(this)">
+                    Development & Donor Relations
+                </div>
+                <div class="collapsible-content">
+                    <ul>
+                        <li><strong>Prospect Research:</strong> Enhanced analysis and cultivation strategies</li>
+                        <li><strong>Personalized Communications:</strong> 60% time reduction with better engagement</li>
+                        <li><strong>Campaign Content:</strong> Multi-channel content creation at scale</li>
+                        <li><strong>Stewardship:</strong> Automated but authentic thank you processes</li>
+                    </ul>
+                </div>
+
+                <div class="collapsible" onclick="toggleCollapsible(this)">
+                    Communications & Marketing
+                </div>
+                <div class="collapsible-content">
+                    <ul>
+                        <li><strong>Thought Leadership:</strong> Rapid content creation for policy advocacy</li>
+                        <li><strong>Community Engagement:</strong> Culturally responsive outreach materials</li>
+                        <li><strong>Crisis Communications:</strong> Rapid response framework development</li>
+                        <li><strong>Digital Strategy:</strong> Enhanced social media and web content</li>
+                    </ul>
+                </div>
+
+                <div class="collapsible" onclick="toggleCollapsible(this)">
+                    Operations & Finance
+                </div>
+                <div class="collapsible-content">
+                    <ul>
+                        <li><strong>Board Reports:</strong> 50% time reduction with enhanced insights</li>
+                        <li><strong>Financial Analysis:</strong> Advanced data visualization and trends</li>
+                        <li><strong>Compliance:</strong> Automated monitoring and documentation</li>
+                        <li><strong>Process Optimization:</strong> Systematic efficiency improvements</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Start Section -->
+        <div id="quickstart" class="content-section">
+            <div class="card">
+                <h3>⚡ Your 30-Day Quick Start Plan</h3>
+                
+                <div class="tabs-container">
+                    <div class="nav-tabs">
+                        <button class="nav-tab active" onclick="showTab('week1')">Week 1-2</button>
+                        <button class="nav-tab" onclick="showTab('week3')">Week 3-4</button>
+                    </div>
+                    
+                    <div id="week1" class="tab-content active">
+                        <h4>🎯 Foundation Building</h4>
+                        <ul class="checklist">
+                            <li><input type="checkbox" id="task1"><label for="task1">Complete AI readiness assessment</label></li>
+                            <li><input type="checkbox" id="task2"><label for="task2">Set up Claude access and basic training</label></li>
+                            <li><input type="checkbox" id="task3"><label for="task3">Review data privacy guidelines</label></li>
+                            <li><input type="checkbox" id="task4"><label for="task4">Practice with 3 basic prompts</label></li>
+                            <li><input type="checkbox" id="task5"><label for="task5">Identify your first AI project</label></li>
+                        </ul>
+                    </div>
+                    
+                    <div id="week3" class="tab-content">
+                        <h4>🚀 Implementation Launch</h4>
+                        <ul class="checklist">
+                            <li><input type="checkbox" id="task6"><label for="task6">Complete first grant research project with AI</label></li>
+                            <li><input type="checkbox" id="task7"><label for="task7">Draft donor communication using templates</label></li>
+                            <li><input type="checkbox" id="task8"><label for="task8">Create board report section with AI assistance</label></li>
+                            <li><input type="checkbox" id="task9"><label for="task9">Share success story with team</label></li>
+                            <li><input type="checkbox" id="task10"><label for="task10">Plan department-specific applications</label></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🎓 Essential Claude Techniques</h3>
+                
+                <div class="prompt-box">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <strong>GWCF Context Template:</strong><br>
+                    "Context: I work at the Greater Washington Community Foundation, the region's largest local funder focused on closing the racial wealth gap through economic justice initiatives including guaranteed income programs, children's savings accounts, and affordable housing advocacy. Our work centers community voice and advances systemic change.
+
+Role: [Your specific role]
+Task: [What you need help with]
+Audience: [Who this is for]
+Outcome: [What success looks like]
+
+Please provide [specific request] that reflects our values of community partnership, racial equity, and economic justice."
+                </div>
+
+                <div class="alert alert-success">
+                    <strong>Pro Tip:</strong> Always include GWCF's mission context in your prompts to ensure outputs align with our economic justice focus and community-centered approach.
+                </div>
+            </div>
+        </div>
+
+        <!-- Prompt Library Section -->
+        <div id="prompts" class="content-section">
+            <div class="card">
+                <h3>📚 Ready-to-Use Prompt Library</h3>
+                <p>Copy and customize these proven prompts for your daily work:</p>
+            </div>
+
+            <div class="card">
+                <h3>🏛️ Grant Writing & Research</h3>
+                
+                <div class="collapsible" onclick="toggleCollapsible(this)">
+                    Foundation Research Deep-Dive
+                </div>
+                <div class="collapsible-content">
+                    <div class="prompt-box">
+                        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        Context: I'm researching [Foundation Name] for a potential partnership. GWCF is the Greater Washington region's largest community foundation, focused on closing the racial wealth gap through innovative economic justice strategies including guaranteed income programs ($4M+ invested), children's savings accounts, health equity initiatives ($95M fund), and affordable housing advocacy.
+
+Analysis Request:
+1. ALIGNMENT ASSESSMENT:
+   - Map their funding priorities to our economic justice framework
+   - Identify specific program areas where values intersect
+   - Assess their geographic focus and community demographics overlap
+
+2. STRATEGIC POSITIONING:
+   - Recent grant patterns and funding evolution
+   - Board composition and leadership priorities
+   - Innovation areas and emerging interests
+
+3. APPROACH STRATEGY:
+   - Optimal contact persons and introduction pathways
+   - Recommended initial ask amount and program focus
+   - Cultivation timeline and relationship-building tactics
+
+Output Format: Executive brief (2 pages) with specific recommendations, talking points, and 90-day engagement plan.
+                    </div>
+                </div>
+
+                <div class="collapsible" onclick="toggleCollapsible(this)">
+                    Grant Proposal Blueprint
+                </div>
+                <div class="collapsible-content">
+                    <div class="prompt-box">
+                        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        Foundation: [Name]
+Request Amount: $[X] over [timeframe]
+Program Focus: [specific economic justice initiative]
+
+Create compelling proposal outline addressing:
+
+SECTION 1: STRATEGIC ALIGNMENT
+- Open with shared values around economic justice and racial equity
+- Connect their recent grants to our proposed program
+- Highlight Greater Washington region's unique opportunities
+
+SECTION 2: COMMUNITY NEED & OPPORTUNITY
+- Data-driven analysis of racial wealth gap in target communities
+- Community voice integration with specific examples
+- Root cause analysis connecting to systemic inequities
+
+SECTION 3: INNOVATIVE SOLUTION
+- Evidence-based program design with theory of change
+- Unique aspects differentiating from similar initiatives
+- Scalability potential and replication opportunities
+
+Include: Budget narrative, evaluation methodology, and sustainability planning.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>💝 Donor Relations & Stewardship</h3>
+                
+                <div class="collapsible" onclick="toggleCollapsible(this)">
+                    Major Gift Cultivation Strategy
+                </div>
+                <div class="collapsible-content">
+                    <div class="prompt-box">
+                        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        Donor Profile: [Name, background, giving history, known interests]
+Target Ask: $[amount] for [specific initiative]
+
+Develop comprehensive cultivation strategy:
+
+1. VALUES ALIGNMENT MAPPING:
+   - Connect their personal/professional background to economic justice
+   - Highlight ways their gift addresses issues they care about
+
+2. IMPACT STORYTELLING:
+   - Specific community transformation their gift would enable
+   - Personal stories from program participants (appropriately anonymized)
+   - Measurable outcomes with timeline for achievement
+
+3. ENGAGEMENT STRATEGY:
+   - Site visits to program locations with community leader introductions
+   - Exclusive briefings on emerging research and innovations
+
+4. SOLICITATION APPROACH:
+   - Optimal timing based on their giving patterns
+   - Specific ask language connecting to their values
+
+Include: Talking points, potential objections and responses, stewardship planning.
+                    </div>
+                </div>
+
+                <div class="collapsible" onclick="toggleCollapsible(this)">
+                    Thank You & Impact Communication
+                </div>
+                <div class="collapsible-content">
+                    <div class="prompt-box">
+                        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        Donor: [Name]
+Gift: $[amount] to [specific program/initiative]
+
+Create thank you communication that:
+
+1. PERSONAL GRATITUDE:
+   - Acknowledge their specific motivations for giving
+   - Reference previous conversations or shared experiences
+
+2. IMMEDIATE IMPACT:
+   - Specific outcomes their gift will enable
+   - Timeline for when they'll see results
+   - Connection to broader economic justice goals
+
+3. COMMUNITY VOICE:
+   - Include quote from community member or program participant
+   - Describe how their gift advances community-led solutions
+
+4. FUTURE ENGAGEMENT:
+   - Invitation to see their impact in action
+   - Next communication timeline and content preview
+
+5. SYSTEMIC CHANGE CONNECTION:
+   - How their gift contributes to closing the racial wealth gap
+   - Policy or systems change implications
+
+Format: [Personal letter/video message/impact report based on donor preferences]
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Tools Section -->
+        <div id="tools" class="content-section">
+            <div class="interactive-tool">
+                <div class="tool-header">
+                    <h3>🧮 ROI Calculator</h3>
+                    <p>Calculate the return on investment for your AI implementation</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="staffHours">Weekly hours currently spent on research/writing tasks:</label>
+                    <input type="number" id="staffHours" placeholder="e.g., 20" min="1" max="40">
+                </div>
+                
+                <div class="form-group">
+                    <label for="hourlyRate">Average hourly rate for staff time ($):</label>
+                    <input type="number" id="hourlyRate" placeholder="e.g., 75" min="25" max="200">
+                </div>
+                
+                <div class="form-group">
+                    <label for="timeSavings">Expected time savings with AI (%):</label>
+                    <select id="timeSavings">
+                        <option value="40">40% - Conservative estimate</option>
+                        <option value="50">50% - Moderate implementation</option>
+                        <option value="60">60% - Aggressive adoption</option>
+                    </select>
+                </div>
+                
+                <button class="btn" onclick="calculateROI()">Calculate ROI</button>
+                
+                <div id="roiResults" class="result-box" style="display: none;">
+                    <h4>Your AI Implementation ROI</h4>
+                    <div class="metric-grid">
+                        <div class="metric-card">
+                            <div class="metric-value" id="weeklyTimeSaved">0</div>
+                            <div class="metric-label">Hours Saved/Week</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="annualSavings">$0</div>
+                            <div class="metric-label">Annual Cost Savings</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="threeYearROI">$0</div>
+                            <div class="metric-label">3-Year ROI</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interactive-tool">
+                <div class="tool-header">
+                    <h3>📋 AI Readiness Assessment</h3>
+                    <p>Evaluate your team's readiness for AI implementation</p>
+                </div>
+                
+                <div class="form-group">
+                    <label>Technical Infrastructure (Rate 1-5):</label>
+                    <select id="techReadiness">
+                        <option value="1">1 - Basic computer access</option>
+                        <option value="2">2 - Reliable internet, some tech comfort</option>
+                        <option value="3">3 - Good tech setup, moderate skills</option>
+                        <option value="4">4 - Advanced setup, strong tech skills</option>
+                        <option value="5">5 - Cutting-edge tech, expert users</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Team Learning Capacity (Rate 1-5):</label>
+                    <select id="learningCapacity">
+                        <option value="1">1 - Limited time/interest in new tools</option>
+                        <option value="2">2 - Some openness but cautious</option>
+                        <option value="3">3 - Moderate enthusiasm for learning</option>
+                        <option value="4">4 - High interest in innovation</option>
+                        <option value="5">5 - Excited early adopters</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Current Process Documentation (Rate 1-5):</label>
+                    <select id="processDoc">
+                        <option value="1">1 - Informal, undocumented processes</option>
+                        <option value="2">2 - Some documentation exists</option>
+                        <option value="3">3 - Most processes documented</option>
+                        <option value="4">4 - Well-documented, standardized</option>
+                        <option value="5">5 - Comprehensive documentation & QA</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Leadership Support (Rate 1-5):</label>
+                    <select id="leadershipSupport">
+                        <option value="1">1 - Skeptical about AI adoption</option>
+                        <option value="2">2 - Neutral, need convincing</option>
+                        <option value="3">3 - Supportive but cautious</option>
+                        <option value="4">4 - Actively encouraging</option>
+                        <option value="5">5 - Championing AI innovation</option>
+                    </select>
+                </div>
+                
+                <button class="btn" onclick="assessReadiness()">Assess Readiness</button>
+                
+                <div id="readinessResults" class="result-box" style="display: none;">
+                    <h4>Your Readiness Score</h4>
+                    <div class="metric-card">
+                        <div class="metric-value" id="readinessScore">0</div>
+                        <div class="metric-label">Overall Readiness (/20)</div>
+                    </div>
+                    <div id="readinessRecommendation"></div>
+                </div>
+            </div>
+
+            <div class="interactive-tool">
+                <div class="tool-header">
+                    <h3>🎯 Prompt Generator</h3>
+                    <p>Generate customized prompts for your specific needs</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="promptTask">What task do you need help with?</label>
+                    <select id="promptTask">
+                        <option value="grant-research">Grant/Foundation Research</option>
+                        <option value="proposal-writing">Grant Proposal Writing</option>
+                        <option value="donor-communication">Donor Communication</option>
+                        <option value="board-report">Board Report</option>
+                        <option value="community-analysis">Community Analysis</option>
+                        <option value="policy-brief">Policy Brief</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="promptAudience">Who is your target audience?</label>
+                    <input type="text" id="promptAudience" placeholder="e.g., foundation program officers, major donors, board members">
+                </div>
+                
+                <div class="form-group">
+                    <label for="promptContext">Specific context or details:</label>
+                    <textarea id="promptContext" rows="3" placeholder="e.g., $500K ask for guaranteed income program in Prince George's County"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="promptOutput">Desired output format:</label>
+                    <select id="promptOutput">
+                        <option value="email">Email</option>
+                        <option value="2-page-brief">2-page brief</option>
+                        <option value="presentation">Presentation outline</option>
+                        <option value="bullet-points">Bullet points</option>
+                        <option value="executive-summary">Executive summary</option>
+                    </select>
+                </div>
+                
+                <button class="btn" onclick="generatePrompt()">Generate Custom Prompt</button>
+                
+                <div id="generatedPrompt" class="result-box" style="display: none;">
+                    <h4>Your Custom Prompt</h4>
+                    <div class="prompt-box">
+                        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        <div id="promptOutput"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Implementation Section -->
+        <div id="implementation" class="content-section">
+            <div class="card">
+                <h3>📅 90-Day Implementation Roadmap</h3>
+                
+                <div class="tabs-container">
+                    <div class="nav-tabs">
+                        <button class="nav-tab active" onclick="showTab('phase1')">Phase 1: Foundation</button>
+                        <button class="nav-tab" onclick="showTab('phase2')">Phase 2: Integration</button>
+                        <button class="nav-tab" onclick="showTab('phase3')">Phase 3: Excellence</button>
+                    </div>
+                    
+                    <div id="phase1" class="tab-content active">
+                        <h4>🎯 Days 1-30: Foundation Building</h4>
+                        <ul class="checklist">
+                            <li><input type="checkbox" id="impl1"><label for="impl1">Complete team AI readiness assessment</label></li>
+                            <li><input type="checkbox" id="impl2"><label for="impl2">Establish data privacy and security protocols</label></li>
+                            <li><input type="checkbox" id="impl3"><label for="impl3">Deploy Claude access and basic training</label></li>
+                            <li><input type="checkbox" id="impl4"><label for="impl4">Launch pilot program with 5 volunteers</label></li>
+                            <li><input type="checkbox" id="impl5"><label for="impl5">Document first 10 successful AI applications</label></li>
+                            <li><input type="checkbox" id="impl6"><label for="impl6">Create department-specific prompt libraries</label></li>
+                            <li><input type="checkbox" id="impl7"><label for="impl7">Establish quality assurance protocols</label></li>
+                        </ul>
+                        <div class="alert alert-info">
+                            <strong>Success Metric:</strong> 80% pilot participant satisfaction, 30% demonstrated time savings, zero security incidents.
+                        </div>
+                    </div>
+                    
+                    <div id="phase2" class="tab-content">
+                        <h4>🚀 Days 31-60: Department Integration</h4>
+                        <ul class="checklist">
+                            <li><input type="checkbox" id="impl8"><label for="impl8">Roll out to Grantmaking & Programs team</label></li>
+                            <li><input type="checkbox" id="impl9"><label for="impl9">Deploy Development & Donor Relations applications</label></li>
+                            <li><input type="checkbox" id="impl10"><label for="impl10">Launch Communications & Marketing integration</label></li>
+                            <li><input type="checkbox" id="impl11"><label for="impl11">Implement Operations & Finance enhancements</label></li>
+                            <li><input type="checkbox" id="impl12"><label for="impl12">Create peer mentoring and support systems</label></li>
+                            <li><input type="checkbox" id="impl13"><label for="impl13">Launch first innovation lab projects</label></li>
+                            <li><input type="checkbox" id="impl14"><label for="impl14">Establish cross-department collaboration protocols</label></li>
+                        </ul>
+                        <div class="alert alert-success">
+                            <strong>Success Metric:</strong> 100% team completion of training, 40% average time reduction, maintained quality scores.
+                        </div>
+                    </div>
+                    
+                    <div id="phase3" class="tab-content">
+                        <h4>🌟 Days 61-90: Excellence & Innovation</h4>
+                        <ul class="checklist">
+                            <li><input type="checkbox" id="impl15"><label for="impl15">Launch advanced AI applications and analytics</label></li>
+                            <li><input type="checkbox" id="impl16"><label for="impl16">Implement strategic planning AI integration</label></li>
+                            <li><input type="checkbox" id="impl17"><label for="impl17">Develop sector leadership and knowledge sharing</label></li>
+                            <li><input type="checkbox" id="impl18"><label for="impl18">Complete comprehensive ROI analysis</label></li>
+                            <li><input type="checkbox" id="impl19"><label for="impl19">Establish continuous innovation processes</label></li>
+                            <li><input type="checkbox" id="impl20"><label for="impl20">Create sustainability and scaling plans</label></li>
+                            <li><input type="checkbox" id="impl21"><label for="impl21">Document best practices for sector sharing</label></li>
+                        </ul>
+                        <div class="alert alert-warning">
+                            <strong>Success Metric:</strong> Recognition as innovation leader, demonstrated community impact acceleration, sustainable processes.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📊 Success Metrics Dashboard</h3>
+                <p>Track these key indicators throughout your implementation:</p>
+                
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">65%</div>
+                        <div class="metric-label">Target Time Savings</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">25%</div>
+                        <div class="metric-label">Grant Success Increase</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">100%</div>
+                        <div class="metric-label">Data Privacy Compliance</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">90%</div>
+                        <div class="metric-label">Staff Satisfaction Target</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Stories Section -->
+        <div id="success" class="content-section">
+            <div class="card">
+                <h3>🌟 Transformation Success Stories</h3>
+                <p>Real examples of AI-enhanced economic justice work:</p>
+            </div>
+
+            <div class="card">
+                <h3>🏠 Case Study: Guaranteed Income Program Acceleration</h3>
+                <div class="alert alert-success">
+                    <strong>Challenge:</strong> Design $4M guaranteed income pilot in 6 months
+                </div>
+                
+                <div class="collapsible" onclick="toggleCollapsible(this)">
+                    The AI-Enhanced Approach
+                </div>
+                <div class="collapsible-content">
+                    <p><strong>Research Phase (3 days vs 3-4 weeks traditional):</strong></p>
+                    <ul>
+                        <li>Comprehensive global analysis of guaranteed income programs</li>
+                        <li>Innovation identification: 12 program elements not previously considered</li>
+                        <li>Community engagement framework from Oakland and Jackson, MS models</li>
+                        <li>Policy advocacy curriculum from Louisville and Austin programs</li>
+                    </ul>
+                    
+                    <p><strong>Results:</strong></p>
+                    <div class="metric-grid">
+                        <div class="metric-card">
+                            <div class="metric-value">8 weeks</div>
+                            <div class="metric-label">vs 16-20 weeks traditional</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">$50K</div>
+                            <div class="metric-label">Research costs avoided</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">$500K</div>
+                            <div class="metric-label">Additional funding secured</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">200</div>
+                            <div class="metric-label">Families enrolled in 3 weeks</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>💝 Case Study: $75M Campaign Content Revolution</h3>
+                <div class="alert alert-success">
+                    <strong>Challenge:</strong> Create personalized content for 500+ major donor prospects
+                </div>
+                
+                <div class="collapsible" onclick="toggleCollapsible(this)">
+                    AI-Enhanced Campaign Results
+                </div>
+                <div class="collapsible-content">
+                    <p><strong>Efficiency Transformations:</strong></p>
+                    <ul>
+                        <li>Prospect research: 2-3 hours reduced to 45 minutes per prospect</li>
+                        <li>Content creation: 4-5 hours reduced to 1 hour per piece</li>
+                        <li>Campaign capacity: 200 additional prospects with same staff</li>
+                        <li>Cost avoidance: $125,000 in consultant and freelance costs</li>
+                    </ul>
+                    
+                    <p><strong>Performance Improvements:</strong></p>
+                    <div class="metric-grid">
+                        <div class="metric-card">
+                            <div class="metric-value">35%</div>
+                            <div class="metric-label">Response Rate Increase</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">40%</div>
+                            <div class="metric-label">More Meetings Scheduled</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">6 months</div>
+                            <div class="metric-label">Ahead of Schedule</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">$15M</div>
+                            <div class="metric-label">Bonus Revenue</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🏛️ Case Study: Board Decision Support Enhancement</h3>
+                <div class="alert alert-success">
+                    <strong>Challenge:</strong> Streamline strategic decision-making with better analysis
+                </div>
+                
+                <div class="collapsible" onclick="toggleCollapsible(this)">
+                    Governance Excellence Outcomes
+                </div>
+                <div class="collapsible-content">
+                    <p><strong>Meeting Transformation:</strong></p>
+                    <ul>
+                        <li>Meeting time: 3 hours reduced to 2 hours</li>
+                        <li>Information review: 2+ hours reduced to 30 minutes</li>
+                        <li>Strategic discussion: Increased from 30 minutes to 90 minutes</li>
+                        <li>Decision speed: 60% reduction in analysis-to-implementation time</li>
+                    </ul>
+                    
+                    <p><strong>Impact Results:</strong></p>
+                    <div class="metric-grid">
+                        <div class="metric-card">
+                            <div class="metric-value">85%</div>
+                            <div class="metric-label">Board Satisfaction Increase</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">100%</div>
+                            <div class="metric-label">Board Member Retention</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">25%</div>
+                            <div class="metric-label">Cost-Effectiveness Improvement</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">3</div>
+                            <div class="metric-label">Board Members Recruited to National Boards</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Support Section -->
+        <div id="support" class="content-section">
+            <div class="card">
+                <h3>💡 Getting Help & Support</h3>
+                
+                <div class="alert alert-info">
+                    <strong>Remember:</strong> AI implementation is a journey, not a destination. Every question is valid, every challenge is a learning opportunity.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🆘 Troubleshooting Common Challenges</h3>
+                
+                <div class="collapsible" onclick="toggleCollapsible(this)">
+                    "AI outputs don't capture our community-centered approach"
+                </div>
+                <div class="collapsible-content">
+                    <p><strong>Quick Fixes:</strong></p>
+                    <ul>
+                        <li>Always include GWCF context in your prompts</li>
+                        <li>Specify community partnership language preferences</li>
+                        <li>Request revision with equity lens emphasis</li>
+                        <li>Have community advisors review sensitive content</li>
+                    </ul>
+                    <div class="prompt-box">
+                        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        <strong>Enhanced Context Prompt:</strong><br>
+                        "Context: GWCF centers community voice and lived experience in all our work. We believe communities have the solutions and our role is to provide resources and support community leadership.
+
+Preferred language:
+- 'Community leaders and residents' not 'beneficiaries'
+- 'Support community-led solutions' not 'provide services'
+- 'Address systemic barriers' not 'help people overcome challenges'
+
+Please revise this content to authentically reflect community partnership and systemic change focus."
+                    </div>
+                </div>
+
+                <div class="collapsible" onclick="toggleCollapsible(this)">
+                    "Team members are resistant to using AI tools"
+                </div>
+                <div class="collapsible-content">
+                    <p><strong>Change Management Strategies:</strong></p>
+                    <ul>
+                        <li>Address job security concerns directly and honestly</li>
+                        <li>Start with voluntary participation and early adopters</li>
+                        <li>Provide immediate technical support and troubleshooting</li>
+                        <li>Celebrate successes and share positive outcomes</li>
+                    </ul>
+                    <div class="alert alert-success">
+                        <strong>Success Tip:</strong> Pair AI enthusiasts with hesitant staff for peer mentoring. Most resistance disappears after seeing positive results firsthand.
+                    </div>
+                </div>
+
+                <div class="collapsible" onclick="toggleCollapsible(this)">
+                    "AI outputs require too much editing and revision"
+                </div>
+                <div class="collapsible-content">
+                    <p><strong>Prompt Quality Improvement:</strong></p>
+                    <ul>
+                        <li>Include specific examples of desired output style</li>
+                        <li>Provide clear success criteria and quality standards</li>
+                        <li>Use iterative refinement: "Now revise to..."</li>
+                        <li>Create templates for recurring tasks</li>
+                    </ul>
+                    <div class="prompt-box">
+                        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        <strong>Quality Enhancement Prompt:</strong><br>
+                        "Please review the content you just created and assess it against these criteria:
+1. Alignment with GWCF's economic justice mission
+2. Authentic community voice and partnership language
+3. Specific and actionable recommendations
+4. Appropriate tone for [target audience]
+
+Identify areas for improvement and provide a revised version that addresses any gaps."
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📞 Support Resources</h3>
+                
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">📧</div>
+                        <div class="metric-label">ai-support@thecommunityfoundation.org</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">💬</div>
+                        <div class="metric-label">Monthly AI Learning Sessions</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">🎓</div>
+                        <div class="metric-label">Peer Mentoring Program</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">📚</div>
+                        <div class="metric-label">Continuous Training Resources</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🚀 Next Steps for Excellence</h3>
+                <ol>
+                    <li><strong>Start Small:</strong> Choose one task to enhance with AI this week</li>
+                    <li><strong>Document Success:</strong> Share your wins with the team</li>
+                    <li><strong>Iterate and Improve:</strong> Refine your approach based on results</li>
+                    <li><strong>Scale Impact:</strong> Expand to additional applications as confidence grows</li>
+                    <li><strong>Lead Innovation:</strong> Develop new applications that advance economic justice</li>
+                </ol>
+                
+                <div class="alert alert-warning">
+                    <strong>Remember:</strong> The goal isn't to replace human wisdom and relationships, but to amplify them. Use AI to spend more time in community, not less.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Table of Contents -->
+    <div class="floating-toc">
+        <h4>AI Excellence Hub</h4>
+        <ul>
+            <li><a href="#" onclick="showSection('overview')">📋 Overview</a></li>
+            <li><a href="#" onclick="showSection('quickstart')">🚀 Quick Start</a></li>
+            <li><a href="#" onclick="showSection('prompts')">📝 Prompts</a></li>
+            <li><a href="#" onclick="showSection('tools')">🔧 Tools</a></li>
+            <li><a href="#" onclick="showSection('implementation')">📅 Implementation</a></li>
+            <li><a href="#" onclick="showSection('success')">🌟 Success Stories</a></li>
+            <li><a href="#" onclick="showSection('support')">💡 Support</a></li>
+        </ul>
+    </div>
+
+    <script>
+        // Navigation functions
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            // Update progress
+            updateProgress();
+        }
+
+        function showTab(tabId) {
+            // Hide all tab contents in the current section
+            const parent = event.target.closest('.tabs-container');
+            parent.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            parent.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Collapsible functions
+        function toggleCollapsible(element) {
+            element.classList.toggle('active');
+            const content = element.nextElementSibling;
+            content.classList.toggle('active');
+        }
+
+        // Copy prompt function
+        function copyPrompt(button) {
+            const promptBox = button.parentElement;
+            const text = promptBox.innerText.replace('Copy', '').trim();
+            
+            navigator.clipboard.writeText(text).then(() => {
+                button.textContent = 'Copied!';
+                button.style.backgroundColor = '#10b981';
+                setTimeout(() => {
+                    button.textContent = 'Copy';
+                    button.style.backgroundColor = '';
+                }, 2000);
+            });
+        }
+
+        // ROI Calculator
+        function calculateROI() {
+            const staffHours = parseFloat(document.getElementById('staffHours').value) || 0;
+            const hourlyRate = parseFloat(document.getElementById('hourlyRate').value) || 0;
+            const timeSavings = parseFloat(document.getElementById('timeSavings').value) || 0;
+            
+            if (staffHours === 0 || hourlyRate === 0) {
+                alert('Please enter valid values for staff hours and hourly rate.');
+                return;
+            }
+            
+            const weeklyTimeSaved = staffHours * (timeSavings / 100);
+            const annualSavings = weeklyTimeSaved * 52 * hourlyRate;
+            const threeYearROI = annualSavings * 3 - 100000; // Assume $100k implementation cost
+            
+            document.getElementById('weeklyTimeSaved').textContent = weeklyTimeSaved.toFixed(1);
+            document.getElementById('annualSavings').textContent = '$' + annualSavings.toLocaleString();
+            document.getElementById('threeYearROI').textContent = '$' + threeYearROI.toLocaleString();
+            
+            document.getElementById('roiResults').style.display = 'block';
+        }
+
+        // Readiness Assessment
+        function assessReadiness() {
+            const tech = parseInt(document.getElementById('techReadiness').value);
+            const learning = parseInt(document.getElementById('learningCapacity').value);
+            const process = parseInt(document.getElementById('processDoc').value);
+            const leadership = parseInt(document.getElementById('leadershipSupport').value);
+            
+            const totalScore = tech + learning + process + leadership;
+            document.getElementById('readinessScore').textContent = totalScore;
+            
+            let recommendation = '';
+            if (totalScore >= 16) {
+                recommendation = '<div class="alert alert-success"><strong>Excellent!</strong> You\'re ready for advanced AI implementation. Start with ambitious projects and expect rapid results.</div>';
+            } else if (totalScore >= 12) {
+                recommendation = '<div class="alert alert-info"><strong>Good!</strong> You\'re ready for standard implementation. Focus on building momentum with early wins.</div>';
+            } else if (totalScore >= 8) {
+                recommendation = '<div class="alert alert-warning"><strong>Caution:</strong> Address lower-scoring areas before full implementation. Start with pilot programs.</div>';
+            } else {
+                recommendation = '<div class="alert alert-danger"><strong>Preparation Needed:</strong> Focus on foundational readiness before AI implementation.</div>';
+            }
+            
+            document.getElementById('readinessRecommendation').innerHTML = recommendation;
+            document.getElementById('readinessResults').style.display = 'block';
+        }
+
+        // Prompt Generator
+        function generatePrompt() {
+            const task = document.getElementById('promptTask').value;
+            const audience = document.getElementById('promptAudience').value;
+            const context = document.getElementById('promptContext').value;
+            const output = document.getElementById('promptOutput').value;
+            
+            const templates = {
+                'grant-research': `Context: I'm researching foundations for potential partnerships. GWCF is the Greater Washington region's largest community foundation, focused on closing the racial wealth gap through economic justice initiatives.
+
+Task: Analyze [Foundation Name] for strategic alignment with our mission.
+Audience: ${audience}
+Context: ${context}
+
+Please provide a comprehensive analysis including:
+1. Alignment assessment with our economic justice priorities
+2. Recent funding patterns and strategic direction
+3. Recommended approach and cultivation strategy
+4. Potential partnership opportunities
+
+Output: ${output} with specific next steps and timeline.`,
+                
+                'proposal-writing': `Context: GWCF is developing a grant proposal to advance economic justice and close the racial wealth gap in Greater Washington.
+
+Task: Create compelling proposal content for [Foundation Name]
+Audience: ${audience}
+Context: ${context}
+
+Please develop:
+1. Strategic alignment section connecting their values to our mission
+2. Community need analysis with equity lens
+3. Innovative program design with evidence base
+4. Impact measurement and evaluation framework
+
+Output: ${output} emphasizing community leadership and systemic change.`,
+                
+                'donor-communication': `Context: GWCF builds authentic relationships with donors who share our commitment to economic justice and racial equity.
+
+Task: Create personalized donor communication
+Audience: ${audience}
+Context: ${context}
+
+Please develop communication that:
+1. Connects personally to their values and interests
+2. Shares specific community impact and transformation
+3. Invites deeper engagement and partnership
+4. Maintains authentic, relationship-focused tone
+
+Output: ${output} that strengthens trust and partnership.`,
+                
+                'board-report': `Context: GWCF board needs strategic information to advance our economic justice mission and organizational excellence.
+
+Task: Create board communication materials
+Audience: ${audience}
+Context: ${context}
+
+Please provide:
+1. Executive summary with key decisions needed
+2. Strategic context and environmental analysis
+3. Progress against economic justice goals
+4. Recommendations with clear rationale
+
+Output: ${output} supporting informed strategic decision-making.`,
+                
+                'community-analysis': `Context: GWCF centers community voice and conducts analysis to support community-led solutions for economic justice.
+
+Task: Analyze community conditions and opportunities
+Audience: ${audience}
+Context: ${context}
+
+Please provide:
+1. Asset-based community assessment
+2. Root cause analysis of racial wealth gap factors
+3. Community-identified priorities and solutions
+4. Strategic intervention recommendations
+
+Output: ${output} that honors community expertise and leadership.`,
+                
+                'policy-brief': `Context: GWCF advocates for policy changes that advance economic justice and address systemic barriers to wealth building.
+
+Task: Develop policy analysis and recommendations
+Audience: ${audience}
+Context: ${context}
+
+Please create:
+1. Issue overview with equity impact analysis
+2. Current policy landscape and barriers
+3. Community voice and lived experience integration
+4. Specific policy recommendations with implementation steps
+
+Output: ${output} connecting policy to community benefit.`
+            };
+            
+            document.getElementById('promptOutput').innerHTML = templates[task] || 'Please select a task type to generate a custom prompt.';
+            document.getElementById('generatedPrompt').style.display = 'block';
+        }
+
+        // Progress tracking
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const checkedBoxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            const progress = (checkedBoxes.length / checkboxes.length) * 100;
+            
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = Math.round(progress) + '% Complete - ' + getProgressMessage(progress);
+        }
+
+        function getProgressMessage(progress) {
+            if (progress === 0) return "Let's get started!";
+            if (progress < 25) return "Great beginning!";
+            if (progress < 50) return "Building momentum!";
+            if (progress < 75) return "Making excellent progress!";
+            if (progress < 100) return "Almost there!";
+            return "AI Excellence achieved!";
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.card, .collapsible');
+            
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(searchTerm) || searchTerm === '') {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Initialize progress tracking
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', updateProgress);
+            });
+            updateProgress();
+        });
+
+        // Auto-save form data to prevent loss
+        function saveFormData() {
+            const formData = {};
+            document.querySelectorAll('input, select, textarea').forEach(input => {
+                if (input.id) {
+                    formData[input.id] = input.value;
+                }
+            });
+            localStorage.setItem('gwcf-ai-hub-data', JSON.stringify(formData));
+        }
+
+        function loadFormData() {
+            const savedData = localStorage.getItem('gwcf-ai-hub-data');
+            if (savedData) {
+                const formData = JSON.parse(savedData);
+                Object.keys(formData).forEach(id => {
+                    const element = document.getElementById(id);
+                    if (element) {
+                        element.value = formData[id];
+                    }
+                });
+            }
+        }
+
+        // Save form data on input
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFormData();
+            document.addEventListener('input', saveFormData);
+            document.addEventListener('change', saveFormData);
+        });
+    </script>
+</body>
+</html>
